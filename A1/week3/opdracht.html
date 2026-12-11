@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Festivalcalculator</title>
+    <link rel="stylesheet" href="../../style.css">
+    <style>
+        .card {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+            background-color: white;
+        }
+
+        table td {
+            padding: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="external_card">
+        <h2>Festivalcalculator</h2>
+        <img src="images.png" width="150" height="150">
+        <br>
+        <p>
+            <a href="https://hedon-zwolle.nl/voorstelling/32468/bevrijdingsfestival-overijssel">De festival</a>
+        </p>
+        <table>
+            <tr>
+                <td>Naam:</td>
+                <td><input id="naam" type="text"></td>
+            </tr>
+            <tr>
+                <td>straat:</td>
+                <td><input id="straat" type="text"></td>
+            </tr>
+            <tr>
+                <td>Festival:</td>
+                <td><input id="festival" type="text"></td>
+            </tr>
+            <tr>
+                <td>Prijs per ticket:</td>
+                <td><input id="prijs" type="number"></td>
+            </tr>
+            <tr>
+                <td>Aantal tickets:</td>
+                <td><input id="aantal" type="number"></td>
+            </tr>
+            <tr>
+                <td>Parkeertickets (€15 per stuk):</td>
+                <td><input id="parkeren" type="number"></td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <button onclick="berekenBestelling()">
+                        Bereken bestelling
+                    </button>
+                </td>
+            </tr>
+        </table>
+        <div class="card" id="resultaat">Resultaat verschijnt hier...</div>
+    </div>
+
+    <script>
+        function berekenBestelling() {
+
+            let naam = document.getElementById("naam").value;
+            let straat = document.getElementById("straat").value;
+            let festival = document.getElementById("festival").value;
+            let prijsPerTicket = Number(document.getElementById("prijs").value) || 0;
+            let aantalTickets = Number(document.getElementById("aantal").value) || 0;
+            let aantalParkeerTickets = Number(document.getElementById("parkeren").value) || 0;
+            let verzendkosten = 0; 
+            let parkeerkosten = aantalParkeerTickets * 15;
+            let ticketsTotaal = prijsPerTicket * aantalTickets;
+            let subtotaal = ticketsTotaal + parkeerkosten + verzendkosten;
+
+
+            let btwBedrag = subtotaal * 0.21;
+            let totaalInclusiefBtw = subtotaal + btwBedrag;
+
+         
+
+            document.getElementById("resultaat").innerHTML =
+                "<h2>Jouw bestelling</h2>" +
+                "<table>" +
+                "<tr><td><strong>Naam:</strong></td><td>" + naam + "</td></tr>" +
+                "<tr><td><strong>straat:</strong></td><td>" + straat + "</td></tr>" +
+                "<tr><td><strong>Festival:</strong></td><td>" + festival + "</td></tr>" +
+                "<tr><td>prijsPerTicket:</td><td>" + aantalTickets + "x (€" + prijsPerTicket.toFixed(2) + ")</td></tr>" +
+                "<tr><td>parkeerkosten:</td><td>" + aantalParkeerTickets + "x (€" + parkeerkosten.toFixed(2) + ") </td></tr>" +
+                "<tr><td>btwBedrag</td><td>€" + btwBedrag.toFixed(2) + "</td></tr>" +
+                "<tr><td><strong>totaalInclusiefBtw:</strong></td><td><strong>€" + totaalInclusiefBtw.toFixed(2) + "</strong></td></tr>" +
+                "</table>";
+
+
+        }
+    </script>
+</body>
+
+</html>

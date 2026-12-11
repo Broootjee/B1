@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leeftijd en Land Controle</title>
+</head>
+<body>
+
+    <h3>Controleer je leeftijd</h3>
+    <input type="number" id="leeftijd" placeholder="voer hier je leeftijd in">
+    <button onclick="controleer()">Controleer</button>
+
+    <h3>Controleer je land</h3>
+    <input type="text" id="land" placeholder="voer hier je land in">
+    <button onclick="controleerland()">Land</button>
+
+    <!-- Het resultaat wordt hier getoond -->
+    <div id="resultaat" style="margin-top: 20px; font-weight: bold;"></div>
+
+    <script>
+    function controleer() {
+        let leeftijd = Number(document.getElementById("leeftijd").value);
+        let resultaat_div = document.getElementById("resultaat");
+        
+        if (leeftijd >= 18) {
+            resultaat_div.innerHTML = "Je bent 18 jaar of ouder.";
+            resultaat_div.style.color = "green";
+        } else {
+            resultaat_div.innerHTML = "Je bent jonger dan 18.";
+            resultaat_div.style.color = "red";
+        }
+    }
+
+    function controleerland() {
+    
+        let land = document.getElementById("land").value.toLowerCase();
+        let resultaat_div = document.getElementById("resultaat");
+        
+        // "nederland" moet tussen aanhalingstekens staan als string
+        if (land === "nederland") {
+            resultaat_div.innerHTML = "Je woont in Nederland.";
+            resultaat_div.style.color = "green";
+        } else {
+            resultaat_div.innerHTML = "Je moet het opzoeken of het in jouw land kan.";
+            resultaat_div.style.color = "red";
+        }
+    }
+    </script>
+
+</body>
+</html>

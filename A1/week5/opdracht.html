@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gameavond</title>
+</head>
+
+<body>
+
+    <h1>Gameavond Manager</h1>
+
+
+    <p>
+        Type avond:
+        <select id="type" onchange="toonAlles()">
+            <option value="Casual">Casual</option>
+            <option value="Toernooi">Toernooi</option>
+            <option value="Co-op">Co-op</option>
+        </select>
+    </p>
+
+
+    <p>
+        Game: <input type="text" id="gameInput">
+        <button onclick="voegToe()">Voeg toe</button>
+        <button onclick="verwijder()">Verwijder laatste</button>
+    </p>
+
+
+    <p>
+        Extra's (Houd Ctrl ingedrukt):<br>
+        <select id="extras" multiple onchange="checkExtras()">
+            <option value="Snacks">Snacks</option>
+            <option value="VR">VR</option>
+            <option value="Livestream">Livestream</option>
+        </select>
+    </p>
+
+
+    <h3>Overzicht:</h3>
+    <p>Type: <span id="outputType">Casual</span></p>
+    <p>Games: <span id="outputGames"></span></p>
+    <p>Aantal games: <span id="outputAantal">0</span></p>
+    <p>Extra's: <span id="outputExtras"></span></p>
+
+    <script>
+
+        let games = [];
+        let extras = [];
+
+
+        function voegToe() {
+            let input = document.getElementById("gameInput").value;
+
+            if (input !== "") {
+                games.push(input);
+                document.getElementById("gameInput").value = "";
+                toonAlles();
+            }
+        }
+
+
+        function verwijder() {
+            games.pop();
+            toonAlles();
+        }
+
+
+        function checkExtras() {
+            let lijst = document.getElementById("extras");
+            extras = []; 
+
+            if (lijst.options[0].selected) { extras.push("Snacks"); }
+            if (lijst.options[1].selected) { extras.push("VR"); }
+            if (lijst.options[2].selected) { extras.push("Livestream"); }
+
+            toonAlles();
+        }
+
+
+        function toonAlles() {
+            let typeAvond = document.getElementById("type").value;
+
+            document.getElementById("outputType").innerText = typeAvond;
+            document.getElementById("outputGames").innerText = games.toString();
+            document.getElementById("outputAantal").innerText = games.length;
+            document.getElementById("outputExtras").innerText = extras.toString();
+        }
+    </script>
+
+</body>
+
+</html>

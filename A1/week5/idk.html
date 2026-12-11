@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Snackvoorraad</title>
+</head>
+<body>
+    <div class="card">
+        <h2>Snackvoorraad</h2>
+        <input id="snackInput" placeholder="Naam van een snack">
+        <button onclick="voegToe()">Voeg toe</button>
+        <button onclick="verwijderLaatste()">Verwijder laatste</button>
+        <div id="resultaat"></div>
+    </div>
+
+    <script>
+  
+        let Snacks = [];
+
+        function voegToe() {
+            
+            let nieuweSnack = document.getElementById("snackInput").value.trim();
+
+         
+            if (nieuweSnack !== "") {
+                snacks.push(nieuweSnack); 
+                document.getElementById("snackInput").value = ""; 
+                toonSnacks();
+            }
+        }
+
+        function verwijderLaatste() {
+    
+            if (snacks.length > 0) {
+                snacks.pop();
+                toonSnacks();
+            }
+        }
+
+        function toonSnacks() {
+          
+            document.getElementById("resultaat").innerHTML =
+                "Snacks: " + snacks.join(", ") + "<br>" +
+                "Aantal Snacks: " + snacks.length;
+        }
+    </script>
+</body>
+</html>

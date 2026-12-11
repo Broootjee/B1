@@ -1,0 +1,42 @@
+    <!DOCTYPE html>
+<html>
+
+<input type="number" id="Vragen" placeholder="vul hier alle vragen in">
+<button onclick="controleer()"></button>
+
+<input type="number" id="Vragen Goed" placeholder="vul hier je correcte vragen in">
+<button onclick="controleerLand()">Controleer land</button>
+
+<div id="resultaat"></div>
+
+<body>
+    <script>
+        function controleer() {
+            let Vragen = (document.getElementById("Aantal Vragen").value);
+            let resultaat_div = document.getElementById("resultaat");
+
+            if (Vragen >=1) {
+                resultaat_div.innerHTML = "1";
+                resultaat_div.style.color = "green";
+            } else {
+                resultaat_div.innerHTML = "vul minimaal 1 in.";
+                resultaat_div.style.color = "red";
+            }
+        }
+
+        function controleerLand() {
+            let land = document.getElementById("land").value;
+            let resultaat_div = document.getElementById("resultaat");
+
+            if (vragen >=1) {
+                resultaat_div.innerHTML = "1";
+                resultaat_div.style.color = "green";
+            } else {
+                resultaat_div.innerHTML = "vul minimaal 1 in.";
+                resultaat_div.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>

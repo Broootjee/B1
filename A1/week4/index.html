@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Game-Event</title>
+</head>
+
+<body>
+    <h2>Game event</h2>
+    Naam: <input type="text" id="naam">
+    Leeftijd: <input type="number" id="leeftijd"><br>
+
+    Ticket: <select id="ticket">
+        <option value="12">Basic €12</option>
+        <option value="20">Premium €20</option>
+        <option value="35">VIP €35</option>
+    </select><br>
+    Dag: <select id="dag">
+        <option value="0">Vrijdag +€0</option>
+        <option value="3">Zaterdag +€3</option>
+        <option value="2">Zondag +€2</option>
+    </select><br>
+
+    Extra's:<br>
+    <input type="checkbox" id="g" value="2"> Garderobe €2<br>
+    <input type="checkbox" id="c" value="7.5"> Consumptie €7,50<br>
+    <input type="checkbox" id="m" value="15"> Meet & Greet €15<br>
+    <input type="checkbox" id="p" value="5"> Parkeren €5<br>
+
+    Aantal (1-8): <input type="number" id="aantal" value="1"><br>
+    Post bezorging? <input type="checkbox" id="post"><br><br>
+
+    <button onclick="berekenAlles()">Bereken</button>
+    <div id="resultaat"></div>
+
+    <script>
+        window.toegang = "";
+        function berekenAlles() {
+            let naam = document.getElementById("naam").value;
+            let leeftijd = document.getElementById("leeftijd").value;
+          
+            let ticket = (document.getElementById("ticket").value);
+            let dag = (document.getElementById("dag").value);
+            let aantal = (document.getElementById("aantal").value) || 1, 1), 8);
+
+            let extras = 0;
+            if (document.getElementById("g").checked) extras += 2;
+            if (document.getElementById("c").checked) extras += 7.5;
+            if (document.getElementById("m").checked) extras += 15;
+            if (document.getElementById("p").checked) extras += 5;
+
+            let prijsPerTicket = ticket + dag;
+            let subtotaal = (prijsPerTicket + extras) * aantal;
+
+            let kortingPct = aantal >= 6 ? 0.15 : (aantal >= 4 ? 0.10 : 0);
+            let korting = subtotaal * kortingPct;
+            let naKorting = subtotaal - korting;
+
+            let verzending = document.getElementById("post").checked = 2.50;
+            let totaal = naKorting + verzending;
+
+            let resultaat_div = document.getElementById("resultaat");
+            resultaat_div.innerHTML = 
+            "naam: "+naam+"<br>"+
+            "leeftijd: "+leeftijd+"<br>"+
+            "ticket: "+ticket+"<br>"+
+            "dag: "+dag+"<br>"+
+            "extras: "+extras+"<br>"+
+            "aantal: "+aantal+"<br>"+
+            "verzending: "+verzending+"<br>";
+
+           
+        }
+    </script>
+</body>
+
+</html>

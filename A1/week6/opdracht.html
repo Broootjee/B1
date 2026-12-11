@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<body>
+
+
+    <h3>Kies je leeftijd</h3>
+    <input type="number" id="mijnLeeftijd" value="12">
+    <button onclick="toonGames()">Toon geschikte games</button>
+
+
+    <h3>Game toevoegen</h3>
+    <input type="text" id="nieuweGame" placeholder="Naam game">
+    <input type="number" id="nieuweLeeftijd" placeholder="Leeftijd">
+    <button onclick="voegToe()">Voeg toe</button>
+
+
+    <h3>Geschikte games:</h3>
+    <p id="aantal">Aantal gevonden: 0</p>
+    <ul id="lijst"></ul>
+
+    <script>
+
+        let games = ["Minecraft", "Fortnite", "GTA V", "Mario", "The Witcher"];
+        let leeftijden = [7, 12, 18, 3, 18];
+
+        function toonGames() {
+            let leeftijd = parseInt(document.getElementById("mijnLeeftijd").value) || 0;
+            let lijst = document.getElementById("lijst");
+            let aantal = document.getElementById("aantal");
+
+            lijst.innerHTML = "";
+            let teller = 0;
+
+
+            for (let i = 0; i < games.length; i++) {
+                if (leeftijden[i] <= leeftijd) {
+                    lijst.innerHTML += "<li>" + games[i] + " (" + leeftijden[i] + "+)</li>";
+                    teller++;
+                }
+            }
+            aantal.textContent = "Aantal gevonden: " + teller;
+        }
+
+        function voegToe() {
+            let gameInput = document.getElementById("nieuweGame").value;
+            let leeftijdInput = document.getElementById("nieuweLeeftijd").value;
+
+
+            games.push(gameInput);
+            leeftijden.push(parseInt(leeftijdInput));
+
+
+            document.getElementById("nieuweGame").value = "";
+            document.getElementById("nieuweLeeftijd").value = "";
+
+
+            toonGames();
+        }
+
+
+
+        toonGames();
+    </script>
+
+</body>
+
+</html>+

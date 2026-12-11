@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Voorbeeld met alleGames</title>
+    <style>
+
+        body { font-family: sans-serif; margin: 20px; }
+        .game-titel { font-weight: bold; margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+    <h3>Mijn favoriete games</h3>
+    
+
+    <p class="game-titel">Minecraft</p>
+    <p class="game-titel">Fortnite</p>
+    <p class="game-titel">Mario Kart</p>
+
+    <br>
+    <button onclick="maakGroen()">Maak alle titels groen</button>
+
+    <script>
+        function maakGroen() {
+
+            let alleGames = document.querySelectorAll(".game-titel");
+
+
+            for (let i = 0; i < alleGames.length; i++) {
+                
+
+                alleGames[i].style.color = "green";
+                
+            }
+        }
+    </script>
+
+</body>
+</html>
