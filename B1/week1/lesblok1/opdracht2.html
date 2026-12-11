@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="op2style.css"
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Js Herhaling</title>
+
+</head>
+<body>
+
+ <h2>Bioscoopkaartjes</h2>
+    <div class="card">
+        <label for="game">De game</label>
+        <input id="game" type="text">
+        
+        <label for="aantal">Aantal</label>
+        <input id="aantal" type="text">
+        
+        <label for="pps">Prijs per stuk</label>
+        <input id="pps" type="number" value="" step="any">
+
+        <button onclick="bereken()">Toon resultaat</button>
+        
+        <div id="resultaat"></div>
+       
+    </div>
+
+<script>
+    function bereken() {
+        let game = document.getElementById("game").value;
+        let aantal = Number(document.getElementById("aantal").value); 
+        let pps = document.getElementById("pps").value;
+        let totaal = aantal * pps;
+        document.getElementById("resultaat").textContent = aantal + " " +  game + " " + totaal;
+    }
+</script>
+
+</body>
+</html>

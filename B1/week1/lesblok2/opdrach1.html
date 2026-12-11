@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="op1style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+</head>
+<body>
+ <h2>Temeratuurmeter</h2>
+    <div class="card">
+        <label for="temp">temperatuur</label>
+        <input id="temp" type="number" value="" step="any">
+        <button onclick="bereken()">Toon resultaat</button>
+        <div id="resultaat"></div>
+    </div>
+
+    <script>
+        function bereken() {
+            let temp = Number(document.getElementById("temp").value);
+            let resultaat = document.getElementById("resultaat");
+            if (temp >= 25) {
+                resultaat.textContent = "warm";
+                resultaat.style.backgroundColor = "lightsalmon";
+            } else if (temp >= 15) {
+                resultaat.textContent = "mild";
+                resultaat.style.backgroundColor = "lightgreen";
+            } else {
+                resultaat.textContent = "koud";
+                resultaat.style.backgroundColor = "lightblue";
+            }
+        }
+    </script>
+    </script>
+</body>
+</html>

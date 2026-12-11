@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opdracht 1</title>
+    <link rel="stylesheet" href="op1style.css">
+</head>
+<body>
+      <h2>Training rondes</h2>
+    <div class="card">
+        <label for="aantal">Aantal rondes</label>
+        <input id="aantal" type="number" value="" step="any">
+
+         <label for="tafel">tafel van</label>
+        <input id="tafel" type="number" value="" step="any">
+        <button onclick="bereken()">Toon resultaat</button>
+        <div id="resultaat"></div>
+    </div>
+
+    <script>
+        function bereken() {
+            let aantal = Number(document.getElementById("aantal").value);
+            let tafel = Number(document.getElementById("tafel").value);
+            let berekening = 0;
+            let totaal = 0;
+
+            let html = "<ul>";
+            for (let i = 1; i <= aantal && i <= 1000; i=i+1) {
+                berekening = i * tafel;
+                html += "<li> " + i + " x "+ tafel + " = " +berekening + "</li>";
+                totaal = totaal + berekening;
+            }
+            html += "</ul>";
+            
+            document.getElementById("resultaat").innerHTML = html + "Het totaal =" + totaal;
+        }
+    </script>
+</body>
+</html>

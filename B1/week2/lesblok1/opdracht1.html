@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muziek</title>
+    <link rel="stylesheet" href="op1style.css">
+</head>
+<body>
+    <h2>Muzieklijst</h2>
+    <div class="card">
+        <label>Nummer <input id="invoer" value=""></label>
+        <button id="actie" onclick="doe()">Uitvoeren</button>
+        <div id="resultaat"></div>
+    </div>
+    <script>
+        let nummer = ['Bad religion', 'Who knows'];
+        //console.log("games=" + games);
+        
+        function doe() {
+            nummer.push(document.getElementById('invoer').value);
+            console.log("nummer=" + nummer);
+            nummer[0] = 'Best part';
+            
+            document.getElementById('resultaat').textContent = nummer.join(', ') + ' (' + nummer.length + ')';
+        }
+    </script>
+</body>
+</html>

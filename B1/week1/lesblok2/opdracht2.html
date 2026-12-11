@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="op1style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+</head>
+<body>
+ <h2>Temeratuurmeter</h2>
+    <div class="card">
+        <label for="leef">Leeftijd</label>
+        <input id="leef" type="number" value="" step="any">
+
+        <label for="punt">punten</label>
+        <input id="punt" type="number" value="" step="any">
+
+        <button onclick="bereken()">Toon resultaat</button>
+        <div id="resultaat"></div>
+    </div>
+
+    <script>
+        function bereken() {
+            let leef = Number(document.getElementById("leef").value);
+            let punt = Number(document.getElementById("punt").value);
+            let resultaat = document.getElementById("resultaat");
+           
+           
+         if (leef < 16) {
+                resultaat.textContent = "Geen toegang";
+                resultaat.style.backgroundColor = "lightsalmon";
+            } else if (punt >= 50) {
+                resultaat.textContent = "Vip";
+                resultaat.style.backgroundColor = "lightgreen";
+                } else if (punt <= 50) {
+                resultaat.textContent = "Normale toegang";
+                resultaat.style.backgroundColor = "lightblue";
+
+                }
+            }
+    </script>
+</body>
+</html>

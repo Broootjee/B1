@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filmtitel</title>
+    <link rel="stylesheet" href="op1style.css">
+</head>
+<body>
+    <h2>Teambericht</h2>
+    <div class="card">
+        <label>TeamBericht <input id="invoer" value=""></label>
+        <button id="actie" onclick="doe()">Open venster</button>
+        <div id="resultaat" style="display:none;border:2px solid #345;padding:12px;background:white"><p id="bericht"></p>
+        <button onclick="sluit()">Sluiten</button></div>
+    </div>
+    <script>
+        function doe() {
+           alert("Weet u zeker dat dit klopt"); 
+            let tekst = document.getElementById('invoer').value;
+            document.getElementById('bericht').textContent = tekst;
+            document.getElementById('resultaat').style.display = 'block';
+        }
+        function sluit() {
+            document.getElementById('resultaat').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

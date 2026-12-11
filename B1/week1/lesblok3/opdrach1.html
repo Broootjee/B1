@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opdracht 1</title>
+    <link rel="stylesheet" href="op1style.css">
+</head>
+<body>
+      <h2>Training rondes</h2>
+    <div class="card">
+        <label for="aantal">Aantal rondes</label>
+        <input id="aantal" type="number" value="4" step="any">
+        <button onclick="bereken()">Toon resultaat</button>
+        <div id="resultaat"></div>
+    </div>
+
+    <script>
+        function bereken() {
+            let aantal = Number(document.getElementById("aantal").value);
+            let html = "<ul>";
+            for (let i = 1; i <= aantal && i <= 1000; i++) {
+                html += "<li> " + i *7 + "</li>";
+            }
+            html += "</ul>";
+            let teller = 1;
+            let totaal = 0;
+            while (teller <= aantal && teller <= 1000) {
+                totaal += 5;
+                teller++;
+            }
+            document.getElementById("resultaat").innerHTML = html + "!start"
+        }
+    </script>
+</body>
+</html>

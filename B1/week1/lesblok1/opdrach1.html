@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bioscooptickets</title>
+    <link rel="stylesheet" href="op1style.css">
+</head>
+<body>
+      <h2>Bioscooptickets</h2>
+    <div class="card">
+        <label for="tic">Aantal tickets</label>
+        <input id="tic" type="number" value="8" step="any">
+        <button onclick="bereken()">Toon resultaat</button>
+        <div id="resultaat"></div>
+    </div>
+
+    <script>
+        function bereken() {
+            let tic = Number(document.getElementById("tic").value);
+            let totaal = tic * 9;
+            document.getElementById("resultaat").textContent = "Totaal: " + totaal;
+        }
+    </script> 
+</body>
+</html>

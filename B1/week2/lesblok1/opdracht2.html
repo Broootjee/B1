@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spelers</title>
+    <link rel="stylesheet" href="op2style.css">
+</head>
+<body>
+    <h2>Muzieklijst</h2>
+    <div class="card">
+        <label>Spelers <input id="invoer" value=""></label>
+        <button id="actie" onclick="doe()">Uitvoeren</button>
+        <div id="resultaat"></div>
+    </div>
+    <script>
+    let spelers = ['jayden', 'abdul'];
+        function doe() {
+             
+           
+            console.log("spelers=" + spelers);
+            spelers[0] = 'siebren';
+            spelers.shift();
+            spelers.push(document.getElementById('invoer').value);
+           
+            document.getElementById('resultaat').textContent = spelers.join(', ') + ' (' + spelers.length + ')';
+        }
+    </script>
+</body>
+</html>
