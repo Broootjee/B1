@@ -10,7 +10,8 @@
     <h2>Rooster</h2>
     <div class="card">
         <label>Rooster <input id="invoer" value=""></label>
-        <button id="actie" onclick="doe()">Uitvoeren</button><div id="resultaat"></div>
+        <button id="actie" onclick="doe()">Uitvoeren</button>
+        <div id="resultaat"></div>
     </div>
     <script>
         let lijst = ["test","Ratatoullie", "Interstellar", "Spiderman far from home"];
@@ -19,13 +20,12 @@
             lijst.shift();
             lijst.push(document.getElementById('invoer').value);
 
-            let tekst = '';
+            let tekst = '<table>';
             lijst.forEach(function(item) {
-                tekst += '<ul>' + item + '</ul>';
+                tekst +=  '<tr>' + '<td>' + item + '</td>' + '</tr>';
             });
-
-            document.getElementById('resultaat').innerHTML =
-                '<tr>' + '<td>' + tekst + '</td>' + '</tr>';
+            tekst += '</table>';
+            document.getElementById('resultaat').innerHTML = tekst ;
         }
     </script>
 </body>
