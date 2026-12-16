@@ -1,0 +1,28 @@
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live tekst</title>
+    <link rel="stylesheet" href="op2style.css">
+</head>
+<body>
+    
+    <h2>Live tekst</h2>
+    <div class="card">
+        <select id="Games">
+        <option value="Hearts of iron">Hearts of iron</option>
+        <option value="Batman">Batman</option>
+        <option value="Gang beasts">Gang beasts</option>
+    </select><br>
+        <div id="resultaat"></div>
+    </div>
+    <script>
+        let Games = document.getElementById('Games');
+        Games.addEventListener('input', function(event) {
+            document.getElementById('resultaat').textContent = Games.value;
+        });
+    </script>
+</body>
+</html>

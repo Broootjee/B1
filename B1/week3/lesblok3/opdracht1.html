@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="op1style.css">
+</head>
+<body>
+<h2>Scores</h2>
+    <div class="card">
+        <button id="actie" onclick="doe()">Uitvoeren</button>
+        <div id="resultaat"></div>
+    </div>
+    <script>
+        let gegevens = [
+            {
+                "naam": "Bo", 
+                "score": 8
+            },
+            {
+                "naam": "Siebren", 
+                "score": 17
+            },
+
+        ];
+
+        function doe() {
+           // let jsonTekst = JSON.stringify(gegevens);
+           // let lijst = JSON.parse(jsonTekst);
+            let tekst = '';
+            gegevens.forEach(function(item) {
+                tekst += item.naam + ': ' + item.score + '<br>';
+            });
+            document.getElementById('resultaat').innerHTML = tekst; // + '\nJSON: ' + jsonTekst;
+        }
+    </script>
+</body>
+</html>

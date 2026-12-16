@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live tekst</title>
+    <link rel="stylesheet" href="op1style.css">
+</head>
+<body>
+    <h2>Live tekst</h2>
+    <div class="card">
+        <label>Tekst <input id="invoer" value=""></label><div id="resultaat"></div>
+    </div>
+    <script>
+        let invoer = document.getElementById('invoer');
+        invoer.addEventListener('input', function(event) {
+            document.getElementById('resultaat').textContent = invoer.value;
+        });
+    </script>
+</body>
+</html>
